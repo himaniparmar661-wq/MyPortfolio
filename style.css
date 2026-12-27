@@ -1,0 +1,169 @@
+/* ===== Fonts ===== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --champagne: #FBEAD6;
+  --blush: #F0C4CB;
+  --bisque: #E5BCA9;
+  --antique-rose: #C87D87;
+  --dried-thyme: #6B7556;
+  --espresso: #2B2124;
+}
+
+/* ===== Base Typography ===== */
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--espresso);
+  background-color: var(--champagne);
+}
+
+h1, h2, h3, .display-3, .display-5 {
+  font-family: 'Playfair Display', serif;
+}
+
+h1 em, h2 em, h3 em {
+  font-style: italic;
+}
+
+/* ===== Folder Accordion Deck ===== */
+.folder-deck {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.folder-spine {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  width: 64px;
+  border-left: 1px solid var(--espresso);
+  box-shadow: -6px 0 18px rgba(43, 33, 36, 0.08);
+  text-decoration: none;
+  transition: width 0.25s ease;
+}
+
+.folder-spine:hover {
+  width: 74px;
+}
+
+.folder-tab-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  background: var(--champagne);
+  border: 1px solid var(--espresso);
+  border-radius: 14px;
+  padding: 16px 8px;
+  font-family: 'Playfair Display', serif;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--espresso);
+  white-space: nowrap;
+}
+
+.folder-activeexpand {
+  flex: 1;
+  padding: 2.5rem 3rem;
+  overflow-y: auto;
+}
+
+/* ===== Folder Color Coding ===== */
+.folder-home { background-color: var(--champagne); }
+.folder-about { background-color: var(--blush); }
+.folder-edu { background-color: var(--bisque); }
+.folder-skills { background-color: var(--champagne); }
+.folder-projects { background-color: var(--blush); }
+.folder-contact { background-color: var(--bisque); }
+
+/* ===== Magazine / Retro Y2K Details ===== */
+.mag-pill {
+  display: inline-block;
+  border: 1px solid var(--espresso);
+  border-radius: 50px;
+  padding: 4px 16px;
+  background: var(--champagne);
+  font-size: 0.78rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--espresso);
+}
+
+/* Bootstrap overrides */
+.btn-dark {
+  background-color: var(--dried-thyme);
+  border-color: var(--dried-thyme);
+  color: var(--champagne);
+}
+
+.btn-dark:hover,
+.btn-dark:focus,
+.btn-dark:active {
+  background-color: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--champagne);
+}
+
+.progress-bar {
+  background-color: var(--antique-rose);
+}
+
+/* ===== Retro Media Player Window ===== */
+.retro-window {
+  border: 1px solid var(--espresso);
+  box-shadow: 6px 6px 0px var(--antique-rose);
+  background: var(--champagne);
+}
+
+.retro-titlebar {
+  background: linear-gradient(to right, var(--antique-rose), var(--blush));
+  color: var(--espresso);
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--espresso);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  letter-spacing: 1px;
+  font-size: 0.8rem;
+}
+
+.retro-window .retro-titlebar .btn-close {
+  font-size: 0.6rem;
+}
+
+.retro-body {
+  background: var(--champagne);
+  padding: 1rem;
+}
+
+/* ===== Mobile Responsiveness ===== */
+@media (max-width: 768px) {
+  .folder-deck {
+    flex-direction: column;
+    min-height: auto;
+  }
+
+  .folder-spine {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid var(--espresso);
+    box-shadow: 0 -6px 18px rgba(43, 33, 36, 0.08);
+    padding: 0.5rem 1rem;
+  }
+
+  .folder-spine:hover {
+    width: 100%;
+  }
+
+  .folder-tab-label {
+    writing-mode: horizontal-tb;
+    transform: none;
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 14px;
+  }
+
+  .folder-activeexpand {
+    padding: 1.5rem;
+  }
+}
